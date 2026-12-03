@@ -44,7 +44,7 @@ hardware_interface::CallbackReturn on_init(
     hardware_interface::return_type write(
         const rclcpp::Time & time, const rclcpp::Duration & period) override;
     
-    bool sync_packet();
+    bool sync_packet(uint8_t buffer[30]);
     uint8_t checksum(uint8_t buffer[30]);
 
 private:
