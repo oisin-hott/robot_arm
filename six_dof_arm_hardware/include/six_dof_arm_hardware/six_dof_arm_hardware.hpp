@@ -54,6 +54,8 @@ private:
     std::vector<double> hw_states_velocities_;     // velocity states OUT - Here for ROS2 compliance, will always read 0
     std::vector<double> steps_per_rad_;            // conversion factors
     std::vector<double> hw_steps_;
+    std::vector<uint8_t> rx_buffer_;
+    int bad_packets_in_row_ = 0;
     bool teensy_connected;
     bool synced;
     int serial_port;
