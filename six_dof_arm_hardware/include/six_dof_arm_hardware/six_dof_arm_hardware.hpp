@@ -55,6 +55,7 @@ private:
     std::vector<double> steps_per_rad_;            // conversion factors
     std::vector<double> hw_steps_;
     std::vector<uint8_t> rx_buffer_;
+    std::string serial_port_name_;
     int bad_packets_in_row_ = 0;
     bool teensy_connected;
     bool synced;
