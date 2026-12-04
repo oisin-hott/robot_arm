@@ -44,7 +44,7 @@ hardware_interface::CallbackReturn on_init(
     hardware_interface::return_type write(
         const rclcpp::Time & time, const rclcpp::Duration & period) override;
     
-    bool sync_packet(uint8_t buffer[30]);
+    bool sync_packet(uint8_t out_packet[30]);
     uint8_t checksum(uint8_t buffer[30]);
 
 private:
@@ -55,6 +55,10 @@ private:
     std::vector<double> steps_per_rad_;            // conversion factors
     std::vector<double> hw_steps_;
     std::vector<uint8_t> rx_buffer_;
+    std::string serial_port_name_;
+    std::chrono::steady_clock::time_point last_packet_time_;
+    std::vector<uint8_t> rx_buffer_;
+    int bad_packets_in_row_ = 0;
     std::string serial_port_name_;
     int bad_packets_in_row_ = 0;
     bool teensy_connected;
