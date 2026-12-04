@@ -53,6 +53,8 @@ namespace six_dof_arm_hardware
     hardware_interface::CallbackReturn SixDofArmHardware::on_activate(
         const rclcpp_lifecycle::State & )
     {
+        rx_buffer_.clear();
+        bad_packets_in_row_ = 0;
         // Mock hardware: start everything at 0.0
         for (size_t i = 0; i < hw_states_positions_.size(); i++)
         {
